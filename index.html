@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DENTORA — Premium Dental Clinic</title>
+  <meta name="description" content="DENTORA is a calm, modern dental clinic offering preventive, cosmetic, restorative, orthodontic, and pediatric dental care with transparent PKR estimates." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (Ivory White, Sage Green & Champagne Gold)
+       ========================================================================== */
+    :root {
+      --ivory: #faf8f3;
+      --ivory-soft: #f4f0e8;
+      --white: #ffffff;
+      --sage: #4a6354;
+      --sage-light: #6b8575;
+      --sage-tint: #ebf0ec;
+      --gold: #c2a46c;
+      --gold-light: #d6bc8b;
+      --gold-dark: #9c7f49;
+      --ink: #1d2420;
+      --ink-muted: #556159;
+      --border: rgba(29, 36, 32, 0.1);
+      --border-gold: rgba(194, 164, 108, 0.42);
+      --shadow-sm: 0 6px 20px rgba(29, 36, 32, 0.05);
+      --shadow-md: 0 14px 36px rgba(29, 36, 32, 0.09);
+      --shadow-lg: 0 24px 56px rgba(29, 36, 32, 0.16);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1200px;
+      --header-h: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--ivory);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .container {
+      width: min(var(--container), 92vw);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: clamp(4rem, 7vw, 6.25rem) 0;
+    }
+
+    .section-soft {
+      background-color: var(--ivory-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-white {
+      background-color: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+    }
+
+    .section-head.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--gold);
+    }
+
+    .section-head.center .eyebrow::before {
+      display: none;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sage {
+      background-color: var(--sage);
+      color: var(--white);
+      border-color: var(--sage);
+    }
+
+    .btn-sage:hover {
+      background-color: #3d5245;
+      border-color: #3d5245;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-light);
+      border-color: var(--gold-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--sage);
+      border-color: rgba(74, 99, 84, 0.35);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--sage);
+      color: var(--white);
+      border-color: var(--sage);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--white);
+      color: var(--ink);
+      border-color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 0.62rem 1.1rem;
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
+       2. HEADER & MOBILE NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--header-h);
+      background-color: rgba(250, 248, 243, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--sage);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-top: 0.18rem;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+    }
+
+    .nav-desktop a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--sage);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hamburger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(29, 36, 32, 0.55);
+      z-index: 950;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .mobile-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(320px, 84vw);
+      height: 100vh;
+      background-color: var(--ivory);
+      z-index: 960;
+      padding: 1.5rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      transition: right 0.3s var(--ease);
+    }
+
+    .mobile-drawer.open {
+      right: 0;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--white);
+      color: var(--ink);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 1.25rem;
+    }
+
+    .drawer-links a {
+      padding: 0.7rem 0.4rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-links a:hover {
+      color: var(--sage);
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: clamp(540px, 84vh, 760px);
+      display: flex;
+      align-items: center;
+      background-color: var(--sage);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        102deg,
+        rgba(29, 36, 32, 0.86) 0%,
+        rgba(46, 62, 52, 0.68) 54%,
+        rgba(29, 36, 32, 0.35) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding: 4.5rem 0;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background-color: rgba(194, 164, 108, 0.2);
+      border: 1px solid rgba(214, 188, 139, 0.55);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.2vw, 4.35rem);
+      color: var(--white);
+      margin-bottom: 1.15rem;
+      font-weight: 600;
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+      color: rgba(250, 248, 243, 0.9);
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(250, 248, 243, 0.2);
+      font-size: 0.82rem;
+      color: rgba(250, 248, 243, 0.88);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       4. ABOUT DENTORA
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .about-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 3;
+      background-color: var(--ivory-soft);
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-badge {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      background-color: rgba(29, 36, 32, 0.9);
+      color: var(--white);
+      padding: 0.75rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--gold);
+    }
+
+    .about-badge strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+
+    .about-badge span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .about-copy p {
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .pillar {
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+    }
+
+    .pillar h3 {
+      font-size: 1.2rem;
+      color: var(--sage);
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar p {
+      font-size: 0.84rem;
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       5. DENTIST PROFILES
+       ========================================================================== */
+    .dentists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .dentist-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s ease;
+    }
+
+    .dentist-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dentist-img {
+      aspect-ratio: 4 / 4;
+      overflow: hidden;
+      background-color: var(--ivory-soft);
+    }
+
+    .dentist-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .dentist-body {
+      padding: 1.4rem;
+    }
+
+    .dentist-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .dentist-name {
+      font-size: 1.55rem;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .dentist-creds {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+
+    .dentist-bio {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       6. DENTAL SERVICES
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      background-color: var(--sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.45rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       7. TREATMENT PRICING (PKR / ₨)
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .price-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+    }
+
+    .price-tag-top {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-name {
+      font-size: 1.38rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+      min-height: 2.3em;
+    }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .price-amount span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 0.2rem;
+    }
+
+    .price-desc {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .pricing-disclaimer {
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      background-color: var(--ivory-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       8. BEFORE & AFTER GALLERY
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .gallery-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--ivory-soft);
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .gallery-card:hover .gallery-media img {
+      transform: scale(1.05);
+    }
+
+    .demo-pill {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background-color: rgba(29, 36, 32, 0.85);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .gallery-body {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .gallery-body h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-body p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       9. PATIENT TESTIMONIALS
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sample-label {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background-color: var(--ivory);
+      border: 1px solid var(--border-gold);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .testimonial-quote {
+      font-size: 0.94rem;
+      color: var(--ink);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .testimonial-author {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    .testimonial-meta {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       10. APPOINTMENT BOOKING & CLINIC INFO
+       ========================================================================== */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(1.75rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .info-card {
+      background-color: var(--sage);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 3vw, 2.4rem);
+      box-shadow: var(--shadow-md);
+    }
+
+    .info-card h3 {
+      font-size: 1.85rem;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .info-card > p {
+      font-size: 0.92rem;
+      color: rgba(250, 248, 243, 0.85);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .info-list li {
+      border-bottom: 1px solid rgba(250, 248, 243, 0.16);
+      padding-bottom: 0.9rem;
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+      font-size: 0.94rem;
+      color: var(--white);
+    }
+
+    .form-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.6rem, 3vw, 2.3rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.78rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(29, 36, 32, 0.18);
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--sage);
+      background-color: var(--white);
+    }
+
+    .form-control.invalid {
+      border-color: #a63232;
+    }
+
+    textarea.form-control {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    .field-error {
+      font-size: 0.74rem;
+      color: #a63232;
+      min-height: 1em;
+    }
+
+    .form-submit-area {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       11. FAQ ACCORDION
+       ========================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin-inline: auto;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .faq-item {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.35rem;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-btn[aria-expanded="true"] .faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--sage);
+      color: var(--white);
+    }
+
+    .faq-panel {
+      display: none;
+      padding: 0 1.35rem 1.2rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.95rem;
+    }
+
+    .faq-panel.open {
+      display: block;
+    }
+
+    /* ==========================================================================
+       12. CONFIRMATION MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(29, 36, 32, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      width: min(500px, 100%);
+      background-color: var(--white);
+      border-radius: var(--radius);
+      border-top: 4px solid var(--gold);
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--sage-tint);
+      color: var(--sage);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1rem;
+    }
+
+    .modal-box h3 {
+      font-size: 1.85rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-box p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .modal-summary {
+      text-align: left;
+      background-color: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+    }
+
+    /* ==========================================================================
+       13. FOOTER & FLOATING WHATSAPP
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ink);
+      color: rgba(250, 248, 243, 0.8);
+      padding-top: 4rem;
+      border-top: 2px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr 1fr 1.1fr;
+      gap: 2.25rem;
+      padding-bottom: 3rem;
+    }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: rgba(250, 248, 243, 0.68);
+      margin-top: 0.9rem;
+      max-width: 300px;
+    }
+
+    .site-footer h4 {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(250, 248, 243, 0.12);
+      padding: 1.25rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: rgba(250, 248, 243, 0.6);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 880;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 999px;
+      background-color: var(--sage);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #3a4f42;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       14. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-desktop {
+        gap: 1rem;
+      }
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .nav-desktop,
+      .header-actions .btn {
+        display: none;
+      }
+      .hamburger {
+        display: inline-flex;
+      }
+      .about-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .dentists-grid,
+      .services-grid,
+      .gallery-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .dentists-grid,
+      .services-grid,
+      .pricing-grid,
+      .gallery-grid,
+      .testimonials-grid,
+      .form-grid,
+      .pillars-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .whatsapp-float span {
+        display: none;
+      }
+      .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="DENTORA Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c-1.5 0-2.1-3.5-3.2-5.4C7.7 13.7 5 11.4 5 8a5 5 0 0 1 7-4.6A5 5 0 0 1 19 8c0 3.4-2.7 5.7-3.8 7.6C14.1 17.5 13.5 21 12 21z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">DENTORA</span>
+          <span class="brand-sub">Premium Dental Clinic</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-desktop">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#dentists">Dentists</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-sage btn-sm">Book Appointment</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div>
+      <div class="drawer-head">
+        <span class="brand-name">DENTORA</span>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-links">
+        <a href="#home" class="drawer-link">Home</a>
+        <a href="#about" class="drawer-link">About</a>
+        <a href="#dentists" class="drawer-link">Dentists</a>
+        <a href="#services" class="drawer-link">Services</a>
+        <a href="#pricing" class="drawer-link">Pricing</a>
+        <a href="#gallery" class="drawer-link">Gallery</a>
+        <a href="#faq" class="drawer-link">FAQ</a>
+        <a href="#contact" class="drawer-link">Contact</a>
+      </nav>
+    </div>
+    <a href="#contact" class="btn btn-sage drawer-link" style="width:100%;">Book Appointment</a>
+  </aside>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80"
+          alt="Calm modern dental clinic interior"
+        />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-pill">Gentle, Modern Dentistry</div>
+          <h1>Calm, Considered Care for a Healthier Smile.</h1>
+          <p>
+            Welcome to DENTORA — Premium Dental Clinic. Thoughtful preventive, cosmetic, and restorative dentistry delivered in a serene setting with clear PKR treatment estimates.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-gold">Book Appointment</a>
+            <a href="#pricing" class="btn btn-outline-light">View Pricing</a>
+          </div>
+          <div class="hero-trust">
+            <span class="trust-item"><span class="trust-dot"></span>Strict Sterilization Protocols</span>
+            <span class="trust-item"><span class="trust-dot"></span>Transparent PKR Estimates</span>
+            <span class="trust-item"><span class="trust-dot"></span>Family &amp; Pediatric Care</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT DENTORA -->
+    <section class="section section-white" id="about">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80"
+            alt="Dentist consulting with a patient at DENTORA"
+            loading="lazy"
+          />
+          <div class="about-badge">
+            <strong>DENTORA</strong>
+            <span>Patient-First Clinical Calm</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">About Dentora</span>
+          <h2 class="section-title">Thoughtful Dentistry Without the Rush</h2>
+          <p>
+            We designed DENTORA to feel welcoming from the moment you step inside. Rather than clinical haste, every visit begins with a calm conversation, thorough examination, and a clear explanation of your options.
+          </p>
+          <p>
+            From routine scaling and children's checkups to whitening and restorative consultations, our team prioritizes comfort, conservative care, and transparent Pakistani Rupee pricing before any procedure begins.
+          </p>
+          <div class="pillars-grid">
+            <div class="pillar">
+              <h3>Gentle Approach</h3>
+              <p>Unhurried appointments tailored for anxious and first-time patients.</p>
+            </div>
+            <div class="pillar">
+              <h3>Clear Pricing</h3>
+              <p>Upfront PKR estimates discussed prior to starting treatment.</p>
+            </div>
+            <div class="pillar">
+              <h3>Modern Hygiene</h3>
+              <p>Autoclaved instruments and single-use consumables for every visit.</p>
+            </div>
+            <div class="pillar">
+              <h3>Family Focus</h3>
+              <p>Care designed for children, adults, and seniors under one roof.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DENTIST PROFILES -->
+    <section class="section" id="dentists">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Our Clinical Team</span>
+          <h2 class="section-title">Meet Our Dentists</h2>
+          <p class="section-desc">Illustrative sample profiles representing the calm, multidisciplinary care team at DENTORA.</p>
+        </div>
+
+        <div class="dentists-grid">
+          <article class="dentist-card">
+            <div class="dentist-img">
+              <img
+                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
+                alt="Dr. Sana Tariq portrait"
+                loading="lazy"
+              />
+            </div>
+            <div class="dentist-body">
+              <div class="dentist-role">Lead Dentist &amp; Cosmetic Care</div>
+              <h3 class="dentist-name">Dr. Sana Tariq</h3>
+              <div class="dentist-creds">BDS &bull; Aesthetic &amp; Preventive Dentistry</div>
+              <p class="dentist-bio">Focuses on natural-looking smile enhancements, conservative fillings, and helping nervous patients feel completely at ease.</p>
+            </div>
+          </article>
+
+          <article class="dentist-card">
+            <div class="dentist-img">
+              <img
+                src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=80"
+                alt="Dr. Hamza Siddiqui portrait"
+                loading="lazy"
+              />
+            </div>
+            <div class="dentist-body">
+              <div class="dentist-role">Restorative &amp; Implant Consultant</div>
+              <h3 class="dentist-name">Dr. Hamza Siddiqui</h3>
+              <div class="dentist-creds">BDS, FCPS (Sample) &bull; Endodontics &amp; Implants</div>
+              <p class="dentist-bio">Specializes in gentle root canal therapy, crown planning, and dental implant consultations with clear long-term care plans.</p>
+            </div>
+          </article>
+
+          <article class="dentist-card">
+            <div class="dentist-img">
+              <img
+                src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80"
+                alt="Dr. Mehwish Qureshi portrait"
+                loading="lazy"
+              />
+            </div>
+            <div class="dentist-body">
+              <div class="dentist-role">Orthodontics &amp; Pediatric Care</div>
+              <h3 class="dentist-name">Dr. Mehwish Qureshi</h3>
+              <div class="dentist-creds">BDS &bull; Braces &amp; Children's Dentistry</div>
+              <p class="dentist-bio">Creates calm, positive checkup experiences for children while guiding teens and adults through braces consultations.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DENTAL SERVICES -->
+    <section class="section section-soft" id="services">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Comprehensive Care</span>
+          <h2 class="section-title">Dental Services</h2>
+          <p class="section-desc">Evidence-based treatments designed to protect oral health, restore function, and enhance your natural smile.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Preventive Care</h3>
+            <p>Routine consultations, ultrasonic cleaning, scaling, polishing, and early cavity screening to keep gums and teeth healthy.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <h3>Cosmetic Dentistry</h3>
+            <p>Safe, clinician-supervised teeth whitening and subtle tooth-colored bonding tailored to complement your natural shade.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <line x1="12" y1="8" x2="12" y2="16" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+              </svg>
+            </div>
+            <h3>Restorative Treatments</h3>
+            <p>Composite dental fillings and comfortable root canal therapy aimed at preserving your natural tooth structure.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+              </svg>
+            </div>
+            <h3>Orthodontics</h3>
+            <p>Braces consultations assessing bite alignment, crowding, and spacing for both teenagers and adult patients.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2v20M5 12h14" />
+                <circle cx="12" cy="12" r="9" />
+              </svg>
+            </div>
+            <h3>Implants</h3>
+            <p>Dedicated dental implant consultations to evaluate bone support and plan durable, natural-looking tooth replacement.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </div>
+            <h3>Pediatric Dentistry</h3>
+            <p>Friendly, unhurried children's checkups focused on building confident brushing habits and gentle preventive care.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DENTAL TREATMENT PRICING (PKR / ₨) -->
+    <section class="section section-white" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Transparent Fees (PKR)</span>
+          <h2 class="section-title">Treatment Pricing</h2>
+          <p class="section-desc">Clear, illustrative Pakistani Rupee rates so you can plan your visit with confidence.</p>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+
+        <div class="pricing-disclaimer">
+          Prices are illustrative demo prices and may vary depending on clinical assessment.
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE & AFTER GALLERY -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Illustrative Results</span>
+          <h2 class="section-title">Before &amp; After Gallery</h2>
+          <p class="section-desc">Illustrative demo imagery showing the calm aesthetic outcomes of routine whitening, cleaning, and restorative care.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80"
+                alt="Bright natural smile after whitening"
+                loading="lazy"
+              />
+              <span class="demo-pill">Illustrative Demo</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Brightening &amp; Polish</h3>
+              <p>Gentle shade lift following professional scaling and in-clinic whitening consultation.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&q=80"
+                alt="Natural restorative dental finish"
+                loading="lazy"
+              />
+              <span class="demo-pill">Illustrative Demo</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Restorative Balance</h3>
+              <p>Tooth-colored composite finishing designed to blend smoothly with natural enamel.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img
+                src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80"
+                alt="Healthy aligned smile"
+                loading="lazy"
+              />
+              <span class="demo-pill">Illustrative Demo</span>
+            </div>
+            <div class="gallery-body">
+              <h3>Healthy Alignment</h3>
+              <p>Preventive maintenance and orthodontic planning for confident everyday smiles.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATIENT TESTIMONIALS -->
+    <section class="section section-soft" id="testimonials">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Patient Voices</span>
+          <h2 class="section-title">What Patients Say</h2>
+          <p class="section-desc">Sample Content / Demo Testimonials included for portfolio demonstration purposes.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <span class="sample-label">Sample Content / Demo Testimonial</span>
+            <p class="testimonial-quote">"I usually feel anxious at dental clinics, but DENTORA felt calm and welcoming. Everything from the scaling process to the PKR estimate was explained clearly."</p>
+            <div class="testimonial-author">Amina R.</div>
+            <div class="testimonial-meta">Teeth Cleaning &amp; Scaling</div>
+          </article>
+
+          <article class="testimonial-card">
+            <span class="sample-label">Sample Content / Demo Testimonial</span>
+            <p class="testimonial-quote">"Brought my six-year-old for a dental checkup and the team was wonderfully patient. No rush, gentle approach, and a spotless environment."</p>
+            <div class="testimonial-author">Bilal M.</div>
+            <div class="testimonial-meta">Children's Dental Checkup</div>
+          </article>
+
+          <article class="testimonial-card">
+            <span class="sample-label">Sample Content / Demo Testimonial</span>
+            <p class="testimonial-quote">"Very clean clinic with transparent pricing. My root canal consultation answered every question I had before deciding on treatment."</p>
+            <div class="testimonial-author">Hira K.</div>
+            <div class="testimonial-meta">Root Canal Consultation</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENT BOOKING & CLINIC INFO -->
+    <section class="section section-white" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Appointments &amp; Hours</span>
+          <h2 class="section-title">Book Your Visit</h2>
+          <p class="section-desc">Select your preferred treatment, date, and time slot below. This is a front-end demo form — no real booking is sent to a live clinic.</p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="info-card">
+            <h3>Clinic Information</h3>
+            <p>Reach out to confirm availability or ask a question about any preventive or restorative treatment.</p>
+            <ul class="info-list">
+              <li>
+                <span class="info-label">Address (Demo Placeholder)</span>
+                <span class="info-value">Suite 12, Serenity Plaza, Main Boulevard, Lahore</span>
+              </li>
+              <li>
+                <span class="info-label">Phone / WhatsApp (Placeholder)</span>
+                <span class="info-value">+92 300 0000000</span>
+              </li>
+              <li>
+                <span class="info-label">Email</span>
+                <span class="info-value">care@dentora-demo.example</span>
+              </li>
+              <li>
+                <span class="info-label">Opening Hours</span>
+                <span class="info-value">Monday – Saturday: 10:00 AM – 8:00 PM<br />Sunday: Closed (By Prior Request)</span>
+              </li>
+            </ul>
+          </div>
+
+          <form class="form-card" id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="Your full name" required />
+                <span class="field-error" id="errName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phoneNumber">Phone Number *</label>
+                <input type="tel" id="phoneNumber" class="form-control" placeholder="+92 300 0000000" required />
+                <span class="field-error" id="errPhone"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="emailAddress">Email *</label>
+                <input type="email" id="emailAddress" class="form-control" placeholder="you@example.com" required />
+                <span class="field-error" id="errEmail"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="serviceSelect">Treatment / Service *</label>
+                <select id="serviceSelect" class="form-control" required></select>
+                <span class="field-error" id="errService"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="prefDate">Preferred Date *</label>
+                <input type="date" id="prefDate" class="form-control" required />
+                <span class="field-error" id="errDate"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="prefTime">Preferred Time Slot *</label>
+                <select id="prefTime" class="form-control" required>
+                  <option value="">Select a time slot</option>
+                  <option value="10:00 AM – 12:00 PM">10:00 AM – 12:00 PM</option>
+                  <option value="12:00 PM – 2:00 PM">12:00 PM – 2:00 PM</option>
+                  <option value="3:00 PM – 5:00 PM">3:00 PM – 5:00 PM</option>
+                  <option value="5:00 PM – 7:30 PM">5:00 PM – 7:30 PM</option>
+                </select>
+                <span class="field-error" id="errTime"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="notes">Notes (Optional)</label>
+                <textarea id="notes" class="form-control" placeholder="Any symptoms, questions, or preference for a dentist..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit-area">
+              <button type="submit" class="btn btn-sage" style="width:100%;">Confirm Demo Appointment</button>
+              <span class="form-note">Front-end demo only — your details are validated on-screen and not sent to a live clinic.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Common Questions</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">Quick answers about booking, PKR pricing, whitening, root canals, and children's visits.</p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>How do I book an appointment at DENTORA?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Choose any treatment from the Pricing section or scroll to the booking form, fill in your preferred date and time slot, and submit. You can also tap the floating WhatsApp button to send a quick inquiry.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Are the PKR prices shown on the website final?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Prices are illustrative demo prices and may vary depending on clinical assessment, tooth condition, and required materials. Exact fees are always discussed before starting any treatment.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Is teeth whitening safe for sensitive teeth?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Before any whitening session, our dentist evaluates enamel health and gum sensitivity. We recommend gentle protocols and desensitizing care where appropriate to keep your visit comfortable.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Is a root canal treatment painful?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Modern root canal therapy is performed under effective local anesthesia so the procedure itself feels calm and manageable. Mild tenderness afterward is normal and typically settles within a few days.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>At what age should a child have their first dental checkup?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              Routine pediatric checkups help children become comfortable with the clinic environment early. Gentle exams, brushing guidance, and cavity prevention keep young smiles healthy as teeth develop.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21c-1.5 0-2.1-3.5-3.2-5.4C7.7 13.7 5 11.4 5 8a5 5 0 0 1 7-4.6A5 5 0 0 1 19 8c0 3.4-2.7 5.7-3.8 7.6C14.1 17.5 13.5 21 12 21z" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-name" style="color:var(--white);">DENTORA</span>
+              <span class="brand-sub" style="color:var(--gold-light);">Premium Dental Clinic</span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Calm, modern preventive, cosmetic, and restorative dental care with transparent PKR pricing.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Dentora</a></li>
+            <li><a href="#dentists">Our Dentists</a></li>
+            <li><a href="#pricing">Treatment Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Preventive Care</a></li>
+            <li><a href="#services">Cosmetic Dentistry</a></li>
+            <li><a href="#services">Restorative Treatments</a></li>
+            <li><a href="#services">Orthodontics &amp; Implants</a></li>
+            <li><a href="#services">Pediatric Dentistry</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact (Demo)</h4>
+          <ul class="footer-links">
+            <li>Suite 12, Serenity Plaza, Main Blvd</li>
+            <li>+92 300 0000000</li>
+            <li>care@dentora-demo.example</li>
+            <li>Mon – Sat: 10:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 DENTORA — Premium Dental Clinic. All rights reserved.</span>
+        <span>Demo website — prices and bookings are illustrative only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    id="whatsappFloat"
+    class="whatsapp-float"
+    href="https://wa.me/923000000000"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24zm-3.52 4.1c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.64 1.11 2.82c.14.18 1.91 2.92 4.63 4.09 2.29.98 2.75.79 3.25.74.5-.05 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.46z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- DEMO CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeConfirmModal" aria-label="Close confirmation">&times;</button>
+      <div class="modal-check" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <h3 id="confirmTitle">Demo Appointment Prepared</h3>
+      <p>
+        This is a <strong>front-end demo website</strong>. No real appointment has been sent to a live clinic, and no personal data is stored.
+      </p>
+      <div class="modal-summary" id="confirmSummary"></div>
+      <div class="modal-actions">
+        <a id="confirmWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sage btn-sm">Open WhatsApp</a>
+        <button type="button" class="btn btn-outline btn-sm" id="confirmDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE SELF-CONTAINED SCRIPT -->
+  <script>
+    const WHATSAPP_NUMBER = "923000000000";
+
+    const TREATMENTS = [
+      {
+        name: "Dental Consultation",
+        price: 1500,
+        tag: "Initial Visit",
+        desc: "Comprehensive oral exam, gum evaluation, and personalized treatment discussion.",
+        featured: false
+      },
+      {
+        name: "Teeth Cleaning & Scaling",
+        price: 3500,
+        tag: "Preventive",
+        desc: "Gentle ultrasonic scaling and polishing to remove plaque and surface stains.",
+        featured: true
+      },
+      {
+        name: "Teeth Whitening",
+        price: 12000,
+        tag: "Cosmetic",
+        desc: "Clinician-supervised brightening treatment tailored for comfortable results.",
+        featured: false
+      },
+      {
+        name: "Dental Filling",
+        price: 4000,
+        tag: "Restorative",
+        desc: "Tooth-colored composite restoration designed to blend seamlessly with enamel.",
+        featured: false
+      },
+      {
+        name: "Root Canal Treatment",
+        price: 15000,
+        tag: "Endodontics",
+        desc: "Comfortable care aimed at relieving pain and saving the natural tooth.",
+        featured: false
+      },
+      {
+        name: "Braces Consultation",
+        price: 2000,
+        tag: "Orthodontics",
+        desc: "Alignment assessment and overview of braces options for teens and adults.",
+        featured: false
+      },
+      {
+        name: "Dental Implants Consultation",
+        price: 3000,
+        tag: "Implants",
+        desc: "Evaluation of tooth replacement options, bone support, and care timeline.",
+        featured: false
+      },
+      {
+        name: "Children's Dental Checkup",
+        price: 1500,
+        tag: "Pediatric",
+        desc: "Gentle, kid-friendly oral checkup and preventive brushing guidance.",
+        featured: false
+      }
+    ];
+
+    function formatPkr(amount) {
+      return "\u20A8" + Number(amount).toLocaleString("en-US");
+    }
+
+    function buildWhatsAppUrl(serviceName, customText) {
+      let message = "Hello DENTORA, I would like to inquire about booking a dental appointment.";
+      if (customText) {
+        message = customText;
+      } else if (serviceName) {
+        const match = TREATMENTS.find(function (t) { return t.name === serviceName; });
+        const pricePart = match ? " (" + formatPkr(match.price) + " demo rate)" : "";
+        message = "Hello DENTORA, I would like to book: " + serviceName + pricePart + ".";
+      }
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+
+    function updateWhatsAppLink(serviceName) {
+      const floatBtn = document.getElementById("whatsappFloat");
+      if (floatBtn) {
+        floatBtn.href = buildWhatsAppUrl(serviceName || "");
+      }
+    }
+
+    function renderPricingAndOptions() {
+      const grid = document.getElementById("pricingGrid");
+      const select = document.getElementById("serviceSelect");
+
+      if (grid) {
+        grid.innerHTML = TREATMENTS.map(function (t) {
+          return '<article class="price-card' + (t.featured ? ' featured' : '') + '">'
+            + '<span class="price-tag-top">' + t.tag + '</span>'
+            + '<h3 class="price-name">' + t.name + '</h3>'
+            + '<div class="price-amount">' + formatPkr(t.price) + ' <span>PKR</span></div>'
+            + '<p class="price-desc">' + t.desc + '</p>'
+            + '<button type="button" class="btn ' + (t.featured ? 'btn-sage' : 'btn-outline') + ' btn-sm book-treatment-btn" data-service="' + t.name + '">Book Appointment</button>'
+            + '</article>';
+        }).join("");
+
+        grid.querySelectorAll(".book-treatment-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const name = btn.getAttribute("data-service");
+            if (select) select.value = name;
+            updateWhatsAppLink(name);
+            const target = document.getElementById("contact");
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      if (select) {
+        select.innerHTML = '<option value="">Select a treatment / service</option>'
+          + TREATMENTS.map(function (t) {
+            return '<option value="' + t.name + '">' + t.name + ' — ' + formatPkr(t.price) + '</option>';
+          }).join("");
+
+        select.addEventListener("change", function () {
+          updateWhatsAppLink(select.value);
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderPricingAndOptions();
+      updateWhatsAppLink("");
+
+      // Sticky header shadow on scroll
+      const header = document.getElementById("siteHeader");
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("scrolled", window.scrollY > 24);
+      }, { passive: true });
+
+      // Mobile drawer
+      const hamburger = document.getElementById("hamburgerBtn");
+      const drawer = document.getElementById("mobileDrawer");
+      const backdrop = document.getElementById("mobileBackdrop");
+      const drawerClose = document.getElementById("drawerClose");
+
+      function setDrawer(open) {
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", String(open));
+      }
+
+      hamburger.addEventListener("click", function () { setDrawer(true); });
+      drawerClose.addEventListener("click", function () { setDrawer(false); });
+      backdrop.addEventListener("click", function () { setDrawer(false); });
+      drawer.querySelectorAll(".drawer-link").forEach(function (link) {
+        link.addEventListener("click", function () { setDrawer(false); });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!isOpen));
+          const panel = btn.nextElementSibling;
+          if (panel) panel.classList.toggle("open", !isOpen);
+        });
+      });
+
+      // Booking form validation & demo confirmation modal
+      const form = document.getElementById("bookingForm");
+      const confirmModal = document.getElementById("confirmModal");
+      const confirmSummary = document.getElementById("confirmSummary");
+      const confirmWhatsappBtn = document.getElementById("confirmWhatsappBtn");
+
+      function setError(inputEl, errId, msg) {
+        const errEl = document.getElementById(errId);
+        if (errEl) errEl.textContent = msg;
+        inputEl.classList.toggle("invalid", Boolean(msg));
+      }
+
+      function closeConfirmModal() {
+        confirmModal.classList.remove("open");
+      }
+
+      document.getElementById("closeConfirmModal").addEventListener("click", closeConfirmModal);
+      document.getElementById("confirmDoneBtn").addEventListener("click", closeConfirmModal);
+      confirmModal.addEventListener("click", function (e) {
+        if (e.target === confirmModal) closeConfirmModal();
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nameEl = document.getElementById("fullName");
+        const phoneEl = document.getElementById("phoneNumber");
+        const emailEl = document.getElementById("emailAddress");
+        const serviceEl = document.getElementById("serviceSelect");
+        const dateEl = document.getElementById("prefDate");
+        const timeEl = document.getElementById("prefTime");
+        const notesEl = document.getElementById("notes");
+
+        let valid = true;
+        if (nameEl.value.trim().length < 2) { setError(nameEl, "errName", "Please enter your full name."); valid = false; } else { setError(nameEl, "errName", ""); }
+        if (phoneEl.value.replace(/[^0-9+]/g, "").length < 7) { setError(phoneEl, "errPhone", "Please enter a valid phone number."); valid = false; } else { setError(phoneEl, "errPhone", ""); }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) { setError(emailEl, "errEmail", "Please enter a valid email address."); valid = false; } else { setError(emailEl, "errEmail", ""); }
+        if (!serviceEl.value) { setError(serviceEl, "errService", "Please select a treatment."); valid = false; } else { setError(serviceEl, "errService", ""); }
+        if (!dateEl.value) { setError(dateEl, "errDate", "Please choose a preferred date."); valid = false; } else { setError(dateEl, "errDate", ""); }
+        if (!timeEl.value) { setError(timeEl, "errTime", "Please choose a time slot."); valid = false; } else { setError(timeEl, "errTime", ""); }
+
+        if (!valid) return;
+
+        const chosen = TREATMENTS.find(function (t) { return t.name === serviceEl.value; });
+        const priceText = chosen ? formatPkr(chosen.price) + " (PKR)" : "";
+
+        confirmSummary.innerHTML =
+          '<div><strong>Patient:</strong> ' + nameEl.value.trim() + '</div>'
+          + '<div><strong>Phone:</strong> ' + phoneEl.value.trim() + '</div>'
+          + '<div><strong>Treatment:</strong> ' + serviceEl.value + (priceText ? ' — ' + priceText : '') + '</div>'
+          + '<div><strong>Date &amp; Time:</strong> ' + dateEl.value + ' | ' + timeEl.value + '</div>'
+          + (notesEl.value.trim() ? '<div><strong>Notes:</strong> ' + notesEl.value.trim() + '</div>' : '');
+
+        const waMsg = [
+          "Hello DENTORA,",
+          "Name: " + nameEl.value.trim(),
+          "Phone: " + phoneEl.value.trim(),
+          "Treatment: " + serviceEl.value + (priceText ? " (" + priceText + ")" : ""),
+          "Preferred Date: " + dateEl.value,
+          "Time Slot: " + timeEl.value,
+          notesEl.value.trim() ? "Notes: " + notesEl.value.trim() : ""
+        ].filter(Boolean).join("\n");
+
+        confirmWhatsappBtn.href = buildWhatsAppUrl(serviceEl.value, waMsg);
+        updateWhatsAppLink(serviceEl.value);
+        confirmModal.classList.add("open");
+      });
+    });
+  </script>
+</body>
+</html>
